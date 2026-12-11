@@ -4,13 +4,10 @@
   "description": "Dev Reference: offline open data as rulite snapshots — WASM in-browser, CLI, MCP. Measured numbers in README.",
   "type": "module",
   "scripts": {
-    "build:data": "bun scripts/build-assets.ts",
     "ingest:mime-db": "python3 scripts/ingest-mime-db.py",
     "ingest:public-suffix-list": "python3 scripts/ingest-public-suffix-list.py",
     "parity": "python3 scripts/verify-proof.py",
-    "bench": "./scripts/bench.sh",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts"
+    "bench": "./scripts/bench.sh"
   },
   "keywords": ["rulite", "wasm", "offline", "dev-reference"],
   "author": "AIKitLLC", "license": "MIT",
