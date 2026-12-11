@@ -16,11 +16,15 @@ jobs:
         with: {node-version: 22, cache: pnpm}
       - uses: oven-sh/setup-bun@v2
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:data
+      - name: Proof gate (canonical TSV, exact-equality regen)
+        run: pnpm parity
       - name: Rust (pinned by crates/dev-reference-rulite/rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
         working-directory: crates/dev-reference-rulite
       - name: Parity / proof tests
         run: cargo test --release
         working-directory: crates/dev-reference-rulite
-      - run: pnpm typecheck && pnpm test
+      # No TS sources/tsconfig/vitest tests exist in this pack yet (data scripts are
+      # Python, web demo is plain JS) — the nhtsa-shaped `pnpm typecheck && pnpm test`
+      # step was removed until that tooling actually lands. Proof gate above is the
+      # pack's data correctness gate; cargo parity tests cover the snapshot crate.
