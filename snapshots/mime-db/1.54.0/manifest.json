@@ -1,0 +1,44 @@
+{
+ "source": "mime-db",
+ "version": "1.54.0",
+ "upstream_version": "1.54.0",
+ "source_url": "https://raw.githubusercontent.com/jshttp/mime-db/master/db.json",
+ "retrieved_at": "2026-12-11T16:23:00Z",
+ "license": "MIT",
+ "license_tier": "clean",
+ "snapshot_format": "canonical TSV (proven artifact in this PR); rulite-store compressed (.ccol) build is the release step \u2014 not yet measured for tiny sources (template Q4)",
+ "rul_sqlite_rev": "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137",
+ "generated_from": "data/mime-db/canonical.tsv",
+ "live_bytes": 101891,
+ "total_rows": 2601,
+ "sha256": "85f4dadbf145d31155db3d500dd608454dd5fc8faa5fb9fb4c99fcb3969ebd86",
+ "tables": [
+  {
+   "id": 1,
+   "name": "mime_types",
+   "rows": 2601,
+   "live_bytes": 101891,
+   "files": {
+    "canonical.tsv": "85f4dadbf145d31155db3d500dd608454dd5fc8faa5fb9fb4c99fcb3969ebd86"
+   },
+   "upstream_sha256": "63217b4e2a6816c23a8c025b953b3f78993cc85c7253e395a07de3200f659d42",
+   "upstream_bytes": 209696,
+   "gzip9_bytes": 20967,
+   "brotli11_bytes": 18746
+  }
+ ],
+ "proof": {
+  "mode": "byte-identical-regen",
+  "files_checked": 1,
+  "files_identical": 1,
+  "diffs": 0,
+  "deep_equal_vs_upstream": "2601/2601 keys",
+  "ran_at": "2026-12-11T16:23:00Z"
+ },
+ "bench": {
+  "snapshot_open_ms": null,
+  "query_p50_us": null,
+  "query_p95_us": null,
+  "_note": "bench not measured yet for the canonical-TSV form; do not quote NHTSA numbers for this pack"
+ }
+}

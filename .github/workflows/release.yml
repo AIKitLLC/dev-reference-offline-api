@@ -1,0 +1,59 @@
+name: release
+# Adapted from nhtsa .github/workflows/rulite-release.yml (PR #77, 4,510 B):
+# on published release (or dispatch with an existing tag) rebuild CLI + snapshot +
+# WASM pkg from the TAG, attach assets + SHA256SUMS, push GHCR image, refresh Pages.
+# Template changes: tag scheme is per-source `<source>@<version>` (plan SS3);
+# npm publish step added (nhtsa: package built + npm pack-tested, publish blocked on
+# @aikitstudio scope auth — keep as a gated, manual-approval job, never silent).
+on:
+  release: {types: [published]}
+  workflow_dispatch: {inputs: {tag: {description: "Existing release tag to (re)build assets for", required: true}}}
+permissions: {contents: write, packages: write}
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.release.tag_name || inputs.tag }}"}
+      - uses: oven-sh/setup-bun@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: pnpm install --frozen-lockfile && pnpm build:data
+      - name: CLI + parity gates
+        run: |
+          cargo build --release --manifest-path crates/dev-reference-rulite/Cargo.toml
+          cargo test  --release --manifest-path crates/dev-reference-rulite/Cargo.toml
+      - name: Snapshot + web subset + tarballs
+        run: |
+          BIN=crates/dev-reference-rulite/target/release/dev-reference-rulite
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          SOURCE="${TAG%%@*}"   # per-source tag <source>@<version> (plan SS3 / template Q5: assets are built for the tagged source only)
+          "$BIN" build --source "$SOURCE" --assets "build/assets/$SOURCE" --out snapshot-full
+          python3 scripts/make-web-snapshot.py snapshot-full dist/snapshot-web
+          mkdir -p dist && tar -czf "dist/${SOURCE}-snapshot.tar.gz" -C snapshot-full .
+          tar -czf "dist/${SOURCE}-web-snapshot.tar.gz" -C dist/snapshot-web .
+          cp "$BIN" dist/dev-reference-rulite-linux-x86_64; cp catalog.json dist/
+      - name: WASM package (wasm-bindgen 0.2.130 — nhtsa pin)
+        env: {TAG: "${{ github.event.release.tag_name || inputs.tag }}"}
+        run: |
+          SOURCE="${TAG%%@*}"
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.130
+          cargo build --release --target wasm32-unknown-unknown --manifest-path crates/dev-reference-rulite/wasm/Cargo.toml
+          wasm-bindgen --target web --out-dir dist/wasm-pkg crates/dev-reference-rulite/wasm/target/wasm32-unknown-unknown/release/dev-reference_rulite_wasm.wasm
+          tar -czf "dist/${SOURCE}-wasm-pkg.tar.gz" -C dist/wasm-pkg .
+      - name: Checksums + upload
+        env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ github.event.release.tag_name || inputs.tag }}"}
+        run: |
+          cd dist && sha256sum * > SHA256SUMS && gh release upload "$TAG" --clobber * SHA256SUMS
+  pages:
+    needs: assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: pages-site, path: site}
+      - uses: peaceiris/actions-gh-pages@v4
+        with: {github_token: "${{ secrets.GITHUB_TOKEN }}", publish_dir: site, publish_branch: gh-pages}
+  # image: GHCR job — copy nhtsa's docker/build-push-action@v6 job verbatim when the pack ships a Dockerfile.
+  # npm:   separate manual-approval job; blocked until @aikitstudio scope auth exists (nhtsa DISTRIBUTION.md).

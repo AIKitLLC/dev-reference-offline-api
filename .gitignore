@@ -1,0 +1,13 @@
+# nhtsa pattern: snapshots are rebuildable artifacts, never committed
+snapshots/*/current/
+snapshots/*/next/
+build/
+dist/
+site/
+*.ccol
+*.dict
+!snapshots/*/*/*.schema.json
+!snapshots/*/*/*.example.json
+
+# local fetch staging
+build/

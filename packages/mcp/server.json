@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.github.AIKitLLC/dev-reference-rulite/status": {
+      "prepared": "2026-12-11",
+      "submission_blockers": [
+        "npm package @aikitstudio/rulite-mcp is not published yet (needs npm auth for the @aikitstudio scope)",
+        "rulite-mcp cannot load an external rulite-store snapshot yet (loader pending in AIKitLLC/rul-sqlite); this pack's catalog (channel dev-reference, catalog.json) is ready to register once it can"
+      ]
+    }
+  },
+  "description": "Offline Dev Reference queries over MCP via rulite-mcp: lookup_mime_type, lookup_extension, public_suffix, is_public_suffix (namespaces dev-reference.mime-db.* and dev-reference.public-suffix-list.*).",
+  "name": "io.github.AIKitLLC/dev-reference-rulite",
+  "packages": [
+    {
+      "identifier": "@aikitstudio/rulite-mcp",
+      "packageArguments": [],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/AIKitLLC/dev-reference-offline-api"
+  },
+  "title": "Dev Reference via rulite-mcp",
+  "version": "0.1.0",
+  "websiteUrl": "https://aikitllc.github.io/dev-reference-offline-api/",
+  "_provenance": "Copied field-for-field from nhtsa mcp/server.json (PR #71 branch feat/rulite-distribution). Keep the honest _meta blockers \u2014 do not submit to the MCP Registry until both clear."
+}

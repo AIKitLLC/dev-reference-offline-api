@@ -1,0 +1,3 @@
+# ingest-mime-db
+
+Per-source ingest module (plan SS3 `crates/ingest-<source>`). In nhtsa this role is NOT a crate: it is TypeScript on bun — `scripts/vpic/ingest-dump.ts` + `scripts/vpic/lib/{downloads,tsv,pg-copy,tables,corpus,fs-reader,known-renames,valid-chars,element-lookups}.ts`, producing `data/<source>/*.tsv` + `data/<source>/manifest.json` {dumpVersion, source, tables:{rows, files:{name: sha256}}}. KEEP THAT FORM by default (language consistency); this folder exists only if a source genuinely needs Rust ingest. Default: put the real code in `scripts/ingest-mime-db.ts` and delete this folder.

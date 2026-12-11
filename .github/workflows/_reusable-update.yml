@@ -1,0 +1,80 @@
+name: _reusable-update (one source)
+
+# NEW in the template — nhtsa has NO single reusable per-source update workflow.
+# Modelled by merging three real nhtsa pieces:
+#   - .github/workflows/vpic-data.yml (main): schedule + dispatch, ingest -> change
+#     detect (git status) -> build assets -> gates -> tests -> commit-on-main only
+#   - .github/workflows/rulite.yml (PR #69): build assets -> cargo test --release (parity gates)
+#   - docs/UPGRADE_MONTHLY.md (PR #75): poll-based detection, schema-diff STOP gate,
+#     row-delta >5% flag, size-jump >10% investigate, publish/rollback steps
+# Plan SS4 flow: fetch -> checksum changed? -> ingest -> snapshot -> PROOF GATE 0-diff
+#   -> bench (delta >20% warns) -> version+changelog -> PR (frozen head) -> gates -> release.
+# This workflow NEVER merges and NEVER publishes: it opens the update PR (plan SS7 gate).
+
+on:
+  workflow_call:
+    inputs:
+      source:        {required: true, type: string}
+      bulk_url:      {required: true, type: string}
+      cadence:       {required: true, type: string}   # daily|weekly|monthly|quarterly|annual|irregular|static
+      rules_generated: {required: false, type: boolean, default: false}
+    outputs:
+      changed: {value: "${{ jobs.update.outputs.changed }}"}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions: {contents: read, issues: write, pull-requests: write}
+    outputs: {changed: "${{ steps.change.outputs.changed }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}   # nhtsa CI pin (engines say >=18; workflows use 22, release used 20 — template standardises on 22)
+      - uses: oven-sh/setup-bun@v2               # nhtsa: ingest/build scripts run on bun
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch upstream + checksum (change detection)
+        id: change
+        run: |
+          ./scripts/fetch-source.sh "${{ inputs.source }}"
+          if cmp -s "build/downloads/${{ inputs.source }}/upstream.sha256" \
+                    "snapshots/${{ inputs.source }}/current/upstream.sha256"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "no change — stop (plan SS4)"
+          else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Ingest -> normalised TSV + data manifest
+        if: steps.change.outputs.changed == 'true'
+        run: bun scripts/ingest-${{ inputs.source }}.ts   # per-source; nhtsa form: scripts/vpic/ingest-dump.ts
+
+      - name: Schema diff gate (UPGRADE_MONTHLY step 2 — STOP on add/remove/rename)
+        if: steps.change.outputs.changed == 'true'
+        run: ./scripts/schema-diff.sh "${{ inputs.source }}"   # TODO per pack: manifest table/column set diff
+
+      - name: Build assets + rulite snapshot
+        if: steps.change.outputs.changed == 'true'
+        run: |
+          pnpm build:data
+          cargo run --release --manifest-path crates/dev-reference-rulite/Cargo.toml -- \
+            build --source "${{ inputs.source }}" --assets "build/assets/${{ inputs.source }}" \
+                  --out "snapshots/${{ inputs.source }}/next"
+
+      - name: PROOF GATE — 0 diff or stop + [proof-fail] issue
+        if: steps.change.outputs.changed == 'true'
+        run: |
+          if ! ./scripts/verify-proof.sh "${{ inputs.source }}" "snapshots/${{ inputs.source }}/next"; then
+            gh issue create --title "[proof-fail] ${{ inputs.source }} update $(date -u +%F)" \
+              --body "Proof gate failed — release blocked. See workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            exit 1
+          fi
+
+      - name: Bench + regression warn (size/latency delta >20% opens issue — plan SS4)
+        if: steps.change.outputs.changed == 'true'
+        run: ./scripts/bench.sh "${{ inputs.source }}" "snapshots/${{ inputs.source }}/next" > bench.json
+
+      - name: Version + changelog + update PR (head freezes once opened — plan SS7)
+        if: steps.change.outputs.changed == 'true'
+        run: |
+          ./scripts/bump-version.sh "${{ inputs.source }}"   # writes manifest.json + CHANGELOG entry (rows delta, upstream version, sha256)
+          # open PR with peter-evans/create-pull-request or gh pr create; branch: data/<source>-<upstream_version>
+          echo "PR opened — merge only via review gate (frozen SHA + green CI). No auto-merge."

@@ -1,0 +1,26 @@
+name: ci
+# Adapted from nhtsa .github/workflows/ci.yml (main, 1,001 B) + rulite.yml (PR #69):
+# proof gate + bench run on the PR's exact head SHA (plan SS7: frozen head).
+on:
+  pull_request: {paths: ["crates/**", "scripts/**", "sources/**", "catalog.json", ".github/workflows/**"]}
+  push: {branches: [main]}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - uses: oven-sh/setup-bun@v2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:data
+      - name: Rust (pinned by crates/dev-reference-rulite/rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+        working-directory: crates/dev-reference-rulite
+      - name: Parity / proof tests
+        run: cargo test --release
+        working-directory: crates/dev-reference-rulite
+      - run: pnpm typecheck && pnpm test

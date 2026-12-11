@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Snapshot manifest \u2014 merges nhtsa's TWO manifest forms: (a) data/vpic/manifest.json {dumpVersion, source, tables:{rows, files:{name:sha256}}} and (b) rulite store MANIFEST (live files referenced; live_bytes = honest size). Plan SS3 names this manifest.json inside snapshots/<source>/<version>/.",
+ "type": "object",
+ "required": [
+  "source",
+  "version",
+  "upstream_version",
+  "generated_from",
+  "live_bytes",
+  "sha256",
+  "tables"
+ ],
+ "properties": {
+  "source": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string",
+   "description": "pack release version for THIS source (<source>@<version> tag)"
+  },
+  "upstream_version": {
+   "type": "string",
+   "description": "nhtsa: dumpVersion, e.g. vPICList_lite_2026_11"
+  },
+  "source_url": {
+   "type": "string"
+  },
+  "retrieved_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "license": {
+   "type": "string"
+  },
+  "license_tier": {
+   "enum": [
+    "clean",
+    "share-alike"
+   ]
+  },
+  "snapshot_format": {
+   "type": "string"
+  },
+  "rul_sqlite_rev": {
+   "type": "string"
+  },
+  "generated_from": {
+   "type": "string",
+   "description": "normalised assets dir the snapshot was built from"
+  },
+  "live_bytes": {
+   "type": "integer",
+   "description": "MANIFEST-referenced bytes ONLY (nhtsa rule: orphan epoch files do not count)"
+  },
+  "total_rows": {
+   "type": "integer"
+  },
+  "sha256": {
+   "type": "string",
+   "description": "sha256 of the snapshot tarball / MANIFEST"
+  },
+  "tables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "rows"
+    ],
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "integer"
+     },
+     "files": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "normalised TSV file -> sha256 (nhtsa data manifest form)"
+     },
+     "live_bytes": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "proof": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string"
+    },
+    "files_checked": {
+     "type": "integer"
+    },
+    "files_identical": {
+     "type": "integer"
+    },
+    "diffs": {
+     "type": "integer"
+    },
+    "ran_at": {
+     "type": "string"
+    }
+   }
+  },
+  "bench": {
+   "type": "object",
+   "properties": {
+    "snapshot_open_ms": {
+     "type": "number"
+    },
+    "query_p50_us": {
+     "type": "number"
+    },
+    "query_p95_us": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

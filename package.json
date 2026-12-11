@@ -1,0 +1,22 @@
+{
+  "name": "@aikitstudio/dev-reference-offline-api",
+  "version": "0.1.0",
+  "description": "Dev Reference: offline open data as rulite snapshots — WASM in-browser, CLI, MCP. Measured numbers in README.",
+  "type": "module",
+  "scripts": {
+    "build:data": "bun scripts/build-assets.ts",
+    "ingest:mime-db": "python3 scripts/ingest-mime-db.py",
+    "ingest:public-suffix-list": "python3 scripts/ingest-public-suffix-list.py",
+    "parity": "python3 scripts/verify-proof.py",
+    "bench": "./scripts/bench.sh",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts"
+  },
+  "keywords": ["rulite", "wasm", "offline", "dev-reference"],
+  "author": "AIKitLLC", "license": "MIT",
+  "devDependencies": {"@types/bun": "^1.4.2", "@types/node": "^22.20.4", "typescript": "^5.7.3", "vitest": "^3.0.7"},
+  "repository": {"type": "git", "url": "https://github.com/AIKitLLC/dev-reference-offline-api.git"},
+  "engines": {"node": ">=18"},
+  "packageManager": "pnpm@10.33.0",
+  "_provenance": "Shape copied from nhtsa-edge-api package.json (main): pnpm 10.33.0, bun-run data scripts (build:data / ingest / parity), vitest, tsc typecheck incl. scripts project. Worker-only deps (hono, zod, wrangler) dropped — packs ship no Worker unless a pack adds one."
+}

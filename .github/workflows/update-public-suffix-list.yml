@@ -1,0 +1,14 @@
+name: update public-suffix-list
+# Per-source caller — the ONLY workflow file a new source adds.
+# Cron copied from source.yaml cadence. Examples in nhtsa: weekly Mon 06:17 UTC
+# (vpic-data.yml); poll 12th+19th for a monthly upstream with no fixed day
+# (monthly-vpic-check.yml, PR #75). Static sources: workflow_dispatch only.
+on:
+  schedule: [{cron: "23 5 * * 3"}]
+  workflow_dispatch:
+    inputs: {upstream_version: {description: "Upstream version to ingest (default: newest)", required: false}}
+jobs:
+  update:
+    uses: ./.github/workflows/_reusable-update.yml
+    with: {source: public-suffix-list, bulk_url: https://publicsuffix.org/list/public_suffix_list.dat, cadence: weekly}
+    secrets: inherit
