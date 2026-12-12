@@ -1,18 +1,24 @@
 name: pages
 # Split out of nhtsa's release workflow (its `pages` job used peaceiris/actions-gh-pages@v4
 # -> gh-pages branch). Kept separate here so a docs/demo-only change can redeploy the demo
-# without a data release. Site layout is nhtsa's: index.html + app.js at root, pkg/ (wasm-bindgen
-# output), snapshot/ (web subset: MANIFEST + files.json + .ccol/.dict), .nojekyll.
+# without a data release. Current demo (see web/README.md): index.html + app.js at the site
+# root, fetching each source's canonical TSV as a static file under data/<source>/ — so
+# staging copies web/ to the root and the two canonical TSVs alongside it. The pkg/ +
+# snapshot/ layout arrives with the Q4 .ccol reader; staging grows then, contract unchanged.
 on:
   workflow_dispatch:
-  push: {branches: [main], paths: ["web/**", "crates/dev-reference-rulite/wasm/demo/**"]}
+  push: {branches: [main], paths: ["web/**", "data/**", ".github/workflows/pages.yml"]}
 permissions: {contents: write}
 jobs:
   pages:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stage site (demo + pkg + web snapshot subset)
-        run: "echo TODO-stage-site"  # stage web/ + built pkg/ + per-source web snapshot into site/ (see release.yml staging in nhtsa PR #77)
+      - name: Stage site (demo + canonical TSV data)
+        run: |
+          mkdir -p site/data/mime-db site/data/public-suffix-list
+          cp web/index.html web/app.js site/
+          cp data/mime-db/canonical.tsv site/data/mime-db/canonical.tsv
+          cp data/public-suffix-list/canonical.tsv site/data/public-suffix-list/canonical.tsv
       - uses: peaceiris/actions-gh-pages@v4
         with: {github_token: "${{ secrets.GITHUB_TOKEN }}", publish_dir: site, publish_branch: gh-pages}
