@@ -1,0 +1,2 @@
+{"name": "@aikitstudio/dev-reference-rulite-wasm", "version": "0.1.0", "description": "WASM client for dev-reference rulite snapshots (wasm-bindgen package built by release.yml). Snapshot fetched once from Pages/CDN or self-hosted; every lookup then runs locally.", "type": "module", "license": "MIT",
+ "_provenance": "nhtsa form: wasm-bindgen 0.2.130 --target web output (pkg/: *_bg.wasm 292,914 B for nhtsa, .js glue, .d.ts). npm package @aikitstudio/nhtsa-vin-decoder was built + npm pack-tested; publish waits on @aikitstudio scope auth."}

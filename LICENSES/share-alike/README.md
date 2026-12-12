@@ -1,0 +1,1 @@
+Share-alike data licenses live here, one file per source (ODbL / CC BY-SA / MPL). Assets built from these sources are released SEPARATELY (own tarball, own npm subpackage if any) with this folder's texts included. Never merge into clean-tier assets.

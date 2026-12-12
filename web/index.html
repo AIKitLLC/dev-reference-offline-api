@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- GitHub Pages demo — generalised from nhtsa rulite/wasm/demo (PR #77).
+     Contract: fetch the chosen source's canonical TSV ONCE as a static file, then 100%
+     in-browser lookups, zero API calls. (WASM .ccol reader replaces the TSV fetch when
+     the tiny-source measurement in Q4 lands; the contract does not change.) -->
+<html lang="en"><head><meta charset="utf-8"><title>Dev Reference — offline demo</title></head>
+<body>
+  <h1>Dev Reference — offline, in your browser</h1>
+  <p id="measured">mime-db: 2,601 types · 101,891 B canonical (gzip-9 20,967 B) · PSL: 10,590 entries · 285,913 B canonical (gzip-9 48,667 B) · proof 0 diff</p>
+  <label>Source <select id="source">
+    <option value="mime-db">mime-db — look up a MIME type or extension (e.g. application/json, json)</option>
+    <option value="public-suffix-list">Public Suffix List — public suffix of a hostname (e.g. www.example.co.uk)</option>
+  </select></label>
+  <input id="q" placeholder="application/json"><button id="go">Look up</button>
+  <pre id="out"></pre>
+  <script type="module" src="./app.js"></script>
+</body></html>

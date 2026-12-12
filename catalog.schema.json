@@ -1,0 +1,152 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Pack catalog \u2014 generalisation of nhtsa rulite/catalog.json (PR #69)",
+ "type": "object",
+ "required": [
+  "dataset",
+  "tables",
+  "operations",
+  "examples"
+ ],
+ "properties": {
+  "dataset": {
+   "type": "object",
+   "required": [
+    "name",
+    "channel",
+    "description",
+    "source_dump",
+    "snapshot_format",
+    "conventions",
+    "limits"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "description": "MCP channel = pack slug, e.g. dev-reference"
+    },
+    "description": {
+     "type": "string"
+    },
+    "source_dump": {
+     "type": "string",
+     "description": "upstream version string, e.g. vPICList_lite_2026_11"
+    },
+    "snapshot_format": {
+     "type": "string",
+     "const": "rulite-store compressed (.ccol), pinned rul-sqlite rev <REV>"
+    },
+    "conventions": {
+     "type": "string"
+    },
+    "limits": {
+     "type": "string"
+    }
+   }
+  },
+  "tables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "channel",
+     "kind",
+     "description",
+     "why",
+     "what",
+     "how"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "channel": {
+      "type": "string",
+      "description": "<pack>.<source>"
+     },
+     "kind": {
+      "const": "table"
+     },
+     "description": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "what": {
+      "type": "object",
+      "required": [
+       "source",
+       "rows",
+       "columns"
+      ],
+      "properties": {
+       "source": {
+        "type": "string"
+       },
+       "rows": {
+        "type": "integer"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "name",
+          "type",
+          "meaning"
+         ]
+        }
+       }
+      }
+     },
+     "how": {
+      "type": "string"
+     },
+     "caveats": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "operations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "channel",
+     "kind",
+     "description",
+     "input_schema"
+    ]
+   }
+  },
+  "examples": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "tool",
+     "arguments"
+    ],
+    "properties": {
+     "tool": {
+      "enum": [
+       "rulite.search",
+       "rulite.execute"
+      ]
+     }
+    }
+   }
+  },
+  "mcp_status": {
+   "type": "object",
+   "description": "nhtsa field: be honest \u2014 manifest-only until rulite-mcp loader lands (rul-sqlite)"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+id: mime-db
+pack: dev-reference
+title: mime-db — MIME types and file extensions
+upstream:
+  name: mime-db (jshttp)
+  bulk_url: https://raw.githubusercontent.com/jshttp/mime-db/master/db.json
+  version_scheme: upstream        # package.json version of the upstream repo
+  cadence: irregular              # upstream publishes irregularly; caller workflow polls weekly
+  cron: "17 6 * * 1"
+license:
+  spdx_or_terms: MIT
+  tier: clean
+  attribution: "mime-db contributors"
+  license_file: LICENSES/clean/mime-db.txt
+ingest:
+  format_in: json
+  normalised: tsv                 # canonical TSV: mime_type, source, charset, compressible, extensions (comma-joined)
+  rules_generated: false
+snapshot:
+  builder_crate: crates/dev-reference-rulite
+  web_subset_tables: []           # all (single table; tiny source — see Q4 note in README)
+proof:
+  mode: byte-identical-regen      # canonical TSV regen byte-identical + deep-equal vs upstream JSON
+  golden_samples: 20
+measured:                         # trio-probe 2026-12-11, RESULTS.md + metrics.json
+  upstream_version: 1.54.0
+  retrieved_at: 2026-12-11T16:23:00Z
+  rows: 2601
+  total_extensions: 1302
+  upstream_bytes: 209696
+  upstream_sha256: 63217b4e2a6816c23a8c025b953b3f78993cc85c7253e395a07de3200f659d42
+  canonical_tsv_bytes: 101891
+  canonical_tsv_gzip9_bytes: 20967
+  canonical_tsv_brotli11_bytes: 18746
+  canonical_tsv_sha256: 85f4dadbf145d31155db3d500dd608454dd5fc8faa5fb9fb4c99fcb3969ebd86

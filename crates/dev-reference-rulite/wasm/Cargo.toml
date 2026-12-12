@@ -1,0 +1,11 @@
+[package]
+name = "dev-reference_rulite_wasm"
+version = "0.1.0"
+edition = "2021"
+description = "WASM reader for dev-reference rulite snapshots — decodes the same .ccol/.dict format the native store writes, over the public rulite-columns codec API (nhtsa rulite/wasm pattern)."
+license = "MIT"
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+rulite-columns = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137" }
+wasm-bindgen = "0.2"

@@ -1,0 +1,40 @@
+id: public-suffix-list
+pack: dev-reference
+title: Public Suffix List — registrable-domain suffix rules
+upstream:
+  name: Public Suffix List (publicsuffix.org)
+  # HARD RULE from the list's own header: pull from, and ONLY from, this URL — never a VCS mirror.
+  bulk_url: https://publicsuffix.org/list/public_suffix_list.dat
+  version_scheme: upstream        # in-file VERSION + COMMIT header lines
+  cadence: weekly
+  cron: "23 5 * * 3"
+license:
+  spdx_or_terms: MPL-2.0
+  tier: share-alike               # MPL file-level copyleft => LICENSES/share-alike/ + SEPARATE release (plan §5)
+  attribution: "Public Suffix List contributors / Mozilla Foundation"
+  license_file: LICENSES/share-alike/public-suffix-list.txt
+ingest:
+  format_in: dat                  # upstream .dat: // comments + ICANN/PRIVATE sections; entries only into canonical TSV
+  normalised: tsv                 # canonical TSV: suffix, section (ICANN|PRIVATE), kind (plain|wildcard|exception); upstream order preserved
+  rules_generated: false
+snapshot:
+  builder_crate: crates/dev-reference-rulite
+  web_subset_tables: []           # all (single table)
+proof:
+  mode: byte-identical-regen      # canonical TSV regen byte-identical + entry list exact vs upstream, in order
+  golden_samples: 20
+measured:                         # trio-probe 2026-12-11, RESULTS.md + metrics.json
+  upstream_version: 2026-12-11_12-59-20_UTC
+  upstream_commit: c8a571a2926a4f3c2d414b901c65e97a4fa4ad15
+  retrieved_at: 2026-12-11T16:23:00Z
+  rows: 10590
+  icann: 6953
+  private: 3637
+  wildcard: 326
+  exception: 8
+  upstream_bytes: 351718
+  upstream_sha256: 0907e7d7aadac7a58895734e14e75c4691efc622aa5d9393ef12a605e15c5944
+  canonical_tsv_bytes: 285913
+  canonical_tsv_gzip9_bytes: 48667
+  canonical_tsv_brotli11_bytes: 39148
+  canonical_tsv_sha256: d49f4b8e1969ebb24ff77687c63fc25c859ea4029e8ffceda8a12c0fabd91bc8

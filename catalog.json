@@ -1,0 +1,224 @@
+{
+ "dataset": {
+  "name": "dev-reference",
+  "channel": "dev-reference",
+  "description": "13,191 entries across 2 dev-reference sources as offline snapshots. mime-db: 2,601 MIME types, canonical TSV 101,891 B (gzip-9 20,967 B) vs 209,696 B upstream JSON. Public Suffix List: 10,590 entries, canonical TSV 285,913 B (gzip-9 48,667 B) vs 351,718 B upstream .dat. Derived data only — each upstream stays the source of truth; rebuild with one command (see docs/).",
+  "source_dump": "mime-db 1.54.0; public_suffix_list 2026-12-11_12-59-20_UTC (commit c8a571a2926a4f3c2d414b901c65e97a4fa4ad15); fetched 2026-12-11T16:23:00Z",
+  "snapshot_format": "canonical TSV in this PR (sha256 in each snapshot manifest); rulite-store compressed (.ccol), pinned rul-sqlite rev e9fcc3611dc9a30f912f01b9b4f7c35fd384e137, is the release-step format — see README Honest limits (Q4)",
+  "conventions": "Canonical TSV: UTF-8, LF line endings, tab-separated, no header row; backslash-escaping for tab/newline/CR/backslash inside fields (trio-probe proof_gate.py esc/unesc). Empty field = absent upstream value. mime-db rows sorted by MIME type; PSL rows in exact upstream entry order.",
+  "limits": "rulite .ccol snapshot not yet built/measured for these tiny sources (Q4); MCP server manifest-only until the rulite-mcp external-snapshot loader lands in rul-sqlite (Q3)."
+ },
+ "tables": [
+  {
+   "name": "mime_types",
+   "channel": "dev-reference.mime-db",
+   "kind": "table",
+   "description": "Every MIME type in mime-db 1.54.0 with its source registry, charset, compressibility and file extensions.",
+   "why": "Extension<->MIME-type mapping is needed by upload handlers, static file servers and content negotiation; mime-db is the registry the Node/HTTP ecosystem already standardises on, so an offline exact copy removes a runtime dependency without changing semantics.",
+   "what": {
+    "source": "https://raw.githubusercontent.com/jshttp/mime-db/master/db.json",
+    "rows": 2601,
+    "columns": [
+     {
+      "name": "mime_type",
+      "type": "text",
+      "meaning": "MIME type, e.g. application/json (row key, sorted ascending)"
+     },
+     {
+      "name": "source",
+      "type": "text",
+      "meaning": "Registry that defined the type: iana (2,215 rows), apache (275), nginx (13), or empty (98)"
+     },
+     {
+      "name": "charset",
+      "type": "text",
+      "meaning": "Default charset if upstream declares one (e.g. UTF-8), else empty"
+     },
+     {
+      "name": "compressible",
+      "type": "text",
+      "meaning": "true/false when upstream declares compressibility, else empty"
+     },
+     {
+      "name": "extensions",
+      "type": "text",
+      "meaning": "Comma-joined file extensions, no dots; empty when the type has none. 1,302 extensions across all rows."
+     }
+    ]
+   },
+   "how": "Lookup by exact mime_type, or invert the extensions column for extension->type. CLI: dev-reference-rulite lookup-mime-type application/json · MCP: rulite.execute {\"op\":\"lookup_mime_type\"}",
+   "caveats": "extensions is denormalised (comma-joined) exactly as upstream models it; a small number of extensions appear under more than one type upstream — the canonical form preserves upstream data verbatim, it does not adjudicate."
+  },
+  {
+   "name": "public_suffixes",
+   "channel": "dev-reference.public-suffix-list",
+   "kind": "table",
+   "description": "Every entry of the Public Suffix List (version 2026-12-11_12-59-20_UTC) in upstream order, tagged by section and kind.",
+   "why": "Registrable-domain and cookie-scope decisions are wrong without the public-suffix rules — including wildcards and exceptions, which a plain TLD list cannot express. The full list is 285,913 B canonical, small enough to ship to the browser and evaluate locally.",
+   "what": {
+    "source": "https://publicsuffix.org/list/public_suffix_list.dat",
+    "rows": 10590,
+    "columns": [
+     {
+      "name": "suffix",
+      "type": "text",
+      "meaning": "The suffix rule as written upstream, e.g. com.ac, *.bd, !www.ck"
+     },
+     {
+      "name": "section",
+      "type": "text",
+      "meaning": "ICANN (6,953 rows) or PRIVATE (3,637 rows)"
+     },
+     {
+      "name": "kind",
+      "type": "text",
+      "meaning": "plain (10,256), wildcard (326, suffix starts '*.'), or exception (8, suffix starts '!')"
+     }
+    ]
+   },
+   "how": "Evaluate per the publicsuffix.org algorithm: match the longest applicable rule; wildcard matches exactly one extra label; exception ('!') rules prevail and the registrable domain keeps one more label. CLI: dev-reference-rulite public-suffix www.example.co.uk · MCP: rulite.execute {\"op\":\"public_suffix\"}",
+   "caveats": "Upstream comments/headers are metadata, not entries: version + commit are recorded in the snapshot manifest, comment lines are not in the canonical TSV. Fetch this list ONLY from publicsuffix.org (its header forbids relying on VCS mirrors)."
+  }
+ ],
+ "operations": [
+  {
+   "name": "lookup_mime_type",
+   "channel": "dev-reference.mime-db",
+   "kind": "operation",
+   "description": "Return source/charset/compressible/extensions for one exact MIME type.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "mime_type"
+    ],
+    "properties": {
+     "mime_type": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "lookup_extension",
+   "channel": "dev-reference.mime-db",
+   "kind": "operation",
+   "description": "Return the MIME type(s) that declare a file extension (no dot).",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "extension"
+    ],
+    "properties": {
+     "extension": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "public_suffix",
+   "channel": "dev-reference.public-suffix-list",
+   "kind": "operation",
+   "description": "Return the public suffix and registrable domain for a hostname, applying wildcard and exception rules.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "hostname"
+    ],
+    "properties": {
+     "hostname": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "is_public_suffix",
+   "channel": "dev-reference.public-suffix-list",
+   "kind": "operation",
+   "description": "True when the given domain is itself a public suffix in the list.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "domain"
+    ],
+    "properties": {
+     "domain": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ],
+ "examples": [
+  {
+   "tool": "rulite.search",
+   "arguments": {
+    "query": "mime type for json"
+   }
+  },
+  {
+   "tool": "rulite.execute",
+   "arguments": {
+    "op": "lookup_mime_type",
+    "arguments": {
+     "mime_type": "application/json"
+    }
+   }
+  },
+  {
+   "tool": "rulite.execute",
+   "arguments": {
+    "op": "lookup_extension",
+    "arguments": {
+     "extension": "json"
+    }
+   }
+  },
+  {
+   "tool": "rulite.search",
+   "arguments": {
+    "query": "public suffix co.uk"
+   }
+  },
+  {
+   "tool": "rulite.execute",
+   "arguments": {
+    "op": "public_suffix",
+    "arguments": {
+     "hostname": "www.example.co.uk"
+    }
+   }
+  }
+ ],
+ "mcp_status": {
+  "registered": false,
+  "note": "Manifest-ready (packages/mcp/server.json); server-side registration waits on the rulite-mcp external-snapshot loader (AIKitLLC/rul-sqlite) — template Q3. CLI catalog search is the offline equivalent until then — same entry shape as rulite-mcp crates/mcp/src/catalog.rs."
+ },
+ "sources": [
+  {
+   "id": "mime-db",
+   "version": "1.54.0",
+   "rows": 2601,
+   "upstream_bytes": 209696,
+   "canonical_tsv_bytes": 101891,
+   "canonical_tsv_sha256": "85f4dadbf145d31155db3d500dd608454dd5fc8faa5fb9fb4c99fcb3969ebd86",
+   "upstream_sha256": "63217b4e2a6816c23a8c025b953b3f78993cc85c7253e395a07de3200f659d42",
+   "license": "MIT",
+   "license_tier": "clean",
+   "cadence": "irregular"
+  },
+  {
+   "id": "public-suffix-list",
+   "version": "2026-12-11_12-59-20_UTC",
+   "rows": 10590,
+   "upstream_bytes": 351718,
+   "canonical_tsv_bytes": 285913,
+   "canonical_tsv_sha256": "d49f4b8e1969ebb24ff77687c63fc25c859ea4029e8ffceda8a12c0fabd91bc8",
+   "upstream_sha256": "0907e7d7aadac7a58895734e14e75c4691efc622aa5d9393ef12a605e15c5944",
+   "license": "MPL-2.0",
+   "license_tier": "share-alike",
+   "cadence": "weekly"
+  }
+ ]
+}
