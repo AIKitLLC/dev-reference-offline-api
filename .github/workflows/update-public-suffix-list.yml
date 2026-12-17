@@ -9,6 +9,10 @@ on:
     inputs: {upstream_version: {description: "Upstream version to ingest (default: newest)", required: false}}
 jobs:
   update:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
     uses: ./.github/workflows/_reusable-update.yml
     with: {source: public-suffix-list, bulk_url: https://publicsuffix.org/list/public_suffix_list.dat, cadence: weekly}
     secrets: inherit
