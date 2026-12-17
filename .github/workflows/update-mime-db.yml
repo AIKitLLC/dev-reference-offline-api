@@ -9,6 +9,10 @@ on:
     inputs: {upstream_version: {description: "Upstream version to ingest (default: newest)", required: false}}
 jobs:
   update:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
     uses: ./.github/workflows/_reusable-update.yml
     with: {source: mime-db, bulk_url: https://raw.githubusercontent.com/jshttp/mime-db/master/db.json, cadence: irregular}
     secrets: inherit
