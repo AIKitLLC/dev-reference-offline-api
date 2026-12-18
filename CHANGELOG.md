@@ -2,6 +2,13 @@
 
 <!-- Auto-generated per update by the reusable workflow (plan §4): never silent updates. -->
 
+## public-suffix-list@2026-12-17_07-21-38_UTC — 2026-12-17 (auto-update)
+- Upstream: 2026-12-17_07-21-38_UTC, COMMIT d55ac0cfb7319178f9a0fa26a12a5d259a553226 (fetched 2026-12-17T15:55:34Z)
+- Rows: 10,602 (+12 vs 2026-12-11_12-59-20_UTC)
+- Canonical TSV: 286,248 B (gzip-9 48,734 B; brotli-11 39,233 B) vs upstream 352,975 B
+- Proof: canonical regen byte-identical, 0 diff · entry list exact vs upstream 10,602/10,602
+- sha256 (canonical TSV): 6772a4b9bb3088a9adef46e3167da6cdbf1ba157a300e39c605381d379518a8f
+
 ## mime-db@1.54.0 — 2026-12-11 (initial pack PR)
 - Upstream: 1.54.0 (package.json; fetched 2026-12-11T16:23:00Z)
 - Rows: 2,601 MIME types, 1,302 extensions
