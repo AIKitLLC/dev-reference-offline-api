@@ -7009,6 +7009,7 @@ edgekey.net	PRIVATE	plain
 edgekey-staging.net	PRIVATE	plain
 edgesuite.net	PRIVATE	plain
 edgesuite-staging.net	PRIVATE	plain
+onakuru.app	PRIVATE	plain
 barsy.ca	PRIVATE	plain
 *.compute.estate	PRIVATE	wildcard
 *.alces.network	PRIVATE	wildcard
@@ -7923,6 +7924,7 @@ app.amba.host	PRIVATE	plain
 cdn.amba.host	PRIVATE	plain
 fn.amba.host	PRIVATE	plain
 go.amba.host	PRIVATE	plain
+withamp.app	PRIVATE	plain
 onamp.dev	PRIVATE	plain
 opentunnel.xyz	PRIVATE	plain
 antagonist.cloud	PRIVATE	plain
@@ -8160,6 +8162,7 @@ cnpy.gdn	PRIVATE	plain
 *.otap.co	PRIVATE	wildcard
 co.ca	PRIVATE	plain
 co.com	PRIVATE	plain
+codara.cloud	PRIVATE	plain
 sch.ac	PRIVATE	plain
 dev.cv	PRIVATE	plain
 store.cv	PRIVATE	plain
@@ -8648,6 +8651,7 @@ twmail.net	PRIVATE	plain
 twmail.org	PRIVATE	plain
 mymailer.com.tw	PRIVATE	plain
 url.tw	PRIVATE	plain
+ee.cd	PRIVATE	plain
 ipdisk.co.kr	PRIVATE	plain
 iptime.org	PRIVATE	plain
 at.emf.camp	PRIVATE	plain
@@ -9104,6 +9108,8 @@ hepforge.org	PRIVATE	plain
 onhercules.app	PRIVATE	plain
 *.hercules.cloud	PRIVATE	wildcard
 hercules-dev.com	PRIVATE	plain
+is.here.io	PRIVATE	plain
+here-apps.io	PRIVATE	plain
 here.now	PRIVATE	plain
 herokuapp.com	PRIVATE	plain
 *.compute.herokuapp.com	PRIVATE	wildcard
@@ -9290,7 +9296,6 @@ nordeste-idc.saveincloud.net	PRIVATE	plain
 j.scaleforce.net	PRIVATE	plain
 sdscloud.pl	PRIVATE	plain
 unicloud.pl	PRIVATE	plain
-mircloud.ru	PRIVATE	plain
 enscaled.sg	PRIVATE	plain
 jele.site	PRIVATE	plain
 jelastic.team	PRIVATE	plain
@@ -9355,6 +9360,8 @@ on-forge.com	PRIVATE	plain
 on-vapor.com	PRIVATE	plain
 *.eth.limo	PRIVATE	wildcard
 *.eth.link	PRIVATE	wildcard
+layerbase.tech	PRIVATE	plain
+app.layerbase.tech	PRIVATE	plain
 git-repos.de	PRIVATE	plain
 lcube-server.de	PRIVATE	plain
 svn-repos.de	PRIVATE	plain
@@ -9443,6 +9450,7 @@ barsy.support	PRIVATE	plain
 barsy.uk	PRIVATE	plain
 barsy.co.uk	PRIVATE	plain
 barsyonline.co.uk	PRIVATE	plain
+lumi.ing	PRIVATE	plain
 *.lutrausercontent.com	PRIVATE	wildcard
 luyani.app	PRIVATE	plain
 luyani.net	PRIVATE	plain
@@ -9467,6 +9475,7 @@ mediatech.dev	PRIVATE	plain
 hra.health	PRIVATE	plain
 medusajs.app	PRIVATE	plain
 medusajs.site	PRIVATE	plain
+meetsurge.page	PRIVATE	plain
 miniserver.com	PRIVATE	plain
 memset.net	PRIVATE	plain
 messerli.app	PRIVATE	plain
@@ -9675,6 +9684,7 @@ jp.jp5.object.private.ncpstorage.com	PRIVATE	plain
 kr.object.private.ncpstorage.com	PRIVATE	plain
 needle.run	PRIVATE	plain
 co.site	PRIVATE	plain
+neolo.app	PRIVATE	plain
 cloud.nospamproxy.com	PRIVATE	plain
 o365.cloud.nospamproxy.com	PRIVATE	plain
 netlib.re	PRIVATE	plain
@@ -9836,7 +9846,6 @@ vpndns.net	PRIVATE	plain
 dynserv.org	PRIVATE	plain
 now-dns.org	PRIVATE	plain
 x443.pw	PRIVATE	plain
-ntdll.top	PRIVATE	plain
 freeddns.us	PRIVATE	plain
 nsupdate.info	PRIVATE	plain
 nerdpol.ovh	PRIVATE	plain
@@ -10127,6 +10136,7 @@ sakura.tv	PRIVATE	plain
 *.wd.crm.dev	PRIVATE	wildcard
 *.we.crm.dev	PRIVATE	wildcard
 *.wf.crm.dev	PRIVATE	wildcard
+*.sbox.sh	PRIVATE	wildcard
 sandcats.io	PRIVATE	plain
 sanity.run	PRIVATE	plain
 sanity.studio	PRIVATE	plain
@@ -10226,11 +10236,6 @@ com.fo	PRIVATE	plain
 wz.io	PRIVATE	plain
 wz.org	PRIVATE	plain
 mo-siemens.io	PRIVATE	plain
-1kapp.com	PRIVATE	plain
-appchizi.com	PRIVATE	plain
-applinzi.com	PRIVATE	plain
-sinaapp.com	PRIVATE	plain
-vipsinaapp.com	PRIVATE	plain
 siteleaf.net	PRIVATE	plain
 skyscribe.site	PRIVATE	plain
 sliplane.app	PRIVATE	plain
@@ -10265,6 +10270,7 @@ my.at	PRIVATE	plain
 my.de	PRIVATE	plain
 *.nxa.eu	PRIVATE	wildcard
 nx.gw	PRIVATE	plain
+on.spaceapp.dev	PRIVATE	plain
 *.apps.grok.bot	PRIVATE	wildcard
 *.pages.grok.bot	PRIVATE	wildcard
 *.cursorusercontent.com	PRIVATE	wildcard
@@ -10307,6 +10313,7 @@ musician.io	PRIVATE	plain
 novecore.site	PRIVATE	plain
 staticrun.app	PRIVATE	plain
 statichost.page	PRIVATE	plain
+statikcms.app	PRIVATE	plain
 feedback.ac	PRIVATE	plain
 forms.ac	PRIVATE	plain
 assessments.cx	PRIVATE	plain
@@ -10457,6 +10464,7 @@ org.yt	PRIVATE	plain
 rs.ba	PRIVATE	plain
 bielsko.pl	PRIVATE	plain
 unrent.page	PRIVATE	plain
+tun.unrent.page	PRIVATE	plain
 urown.cloud	PRIVATE	plain
 dnsupdate.info	PRIVATE	plain
 us.org	PRIVATE	plain
@@ -10472,6 +10480,9 @@ tmp.now	PRIVATE	plain
 vercel.run	PRIVATE	plain
 now.sh	PRIVATE	plain
 2038.io	PRIVATE	plain
+vesence.app	PRIVATE	plain
+eu.vesence.app	PRIVATE	plain
+us.vesence.app	PRIVATE	plain
 vibekit.page	PRIVATE	plain
 v-info.info	PRIVATE	plain
 visordeploy.com	PRIVATE	plain
@@ -10482,7 +10493,6 @@ vivenushop.dev	PRIVATE	plain
 voati.host	PRIVATE	plain
 voorloper.cloud	PRIVATE	plain
 *.vultrobjects.com	PRIVATE	wildcard
-wafflecell.com	PRIVATE	plain
 wal.app	PRIVATE	plain
 wasmer.app	PRIVATE	plain
 sm.run	PRIVATE	plain
@@ -10500,6 +10510,7 @@ plesk.page	PRIVATE	plain
 cpanel.site	PRIVATE	plain
 wpsquared.site	PRIVATE	plain
 *.wadl.top	PRIVATE	wildcard
+kk5.uk	PRIVATE	plain
 wwxx.uk	PRIVATE	plain
 remotewd.com	PRIVATE	plain
 editor-canvas.weweb.app	PRIVATE	plain
@@ -10531,6 +10542,7 @@ editorx.io	PRIVATE	plain
 wixstudio.io	PRIVATE	plain
 wix.run	PRIVATE	plain
 messwithdns.com	PRIVATE	plain
+wolkie.dev	PRIVATE	plain
 woltlab-demo.com	PRIVATE	plain
 myforum.community	PRIVATE	plain
 community-pro.de	PRIVATE	plain
@@ -10555,6 +10567,7 @@ cistron.nl	PRIVATE	plain
 demon.nl	PRIVATE	plain
 xs4all.space	PRIVATE	plain
 xtooldevice.com	PRIVATE	plain
+bkk1.xverstorage.com	PRIVATE	plain
 *.xver.run	PRIVATE	wildcard
 yandexcloud.net	PRIVATE	plain
 storage.yandexcloud.net	PRIVATE	plain
@@ -10584,7 +10597,6 @@ virtualserver.io	PRIVATE	plain
 enterprisecloud.nu	PRIVATE	plain
 zite.so	PRIVATE	plain
 zone.id	PRIVATE	plain
-nett.to	PRIVATE	plain
 zabc.net	PRIVATE	plain
 zz.ac	PRIVATE	plain
 zzo.kr	PRIVATE	plain
