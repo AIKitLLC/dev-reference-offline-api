@@ -1,0 +1,50 @@
+{
+ "source": "public-suffix-list",
+ "version": "2026-12-23_07-08-24_UTC",
+ "upstream_version": "2026-12-23_07-08-24_UTC",
+ "source_url": "https://publicsuffix.org/list/public_suffix_list.dat",
+ "retrieved_at": "2026-12-23T12:30:18Z",
+ "license": "MPL-2.0",
+ "license_tier": "share-alike",
+ "snapshot_format": "canonical TSV (proven artifact in this PR); rulite-store compressed (.ccol) build is the release step \u2014 not yet measured for tiny sources (template Q4)",
+ "rul_sqlite_rev": "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137",
+ "generated_from": "data/public-suffix-list/canonical.tsv",
+ "live_bytes": 287173,
+ "total_rows": 10636,
+ "sha256": "45273ab7267afb68f064497cc8f23d9de4d5a595f3255729c5d82536033ddb35",
+ "tables": [
+  {
+   "id": 1,
+   "name": "public_suffixes",
+   "rows": 10636,
+   "live_bytes": 287173,
+   "files": {
+    "canonical.tsv": "45273ab7267afb68f064497cc8f23d9de4d5a595f3255729c5d82536033ddb35"
+   },
+   "upstream_sha256": "28563cda495a97ae4e28d4717765c15c02103d304209b66661f861025b8f5a08",
+   "upstream_bytes": 355846,
+   "gzip9_bytes": 48960,
+   "brotli11_bytes": 39401,
+   "upstream_commit": "05b6f1614e187f8a54ad40181c790a28bcad0b71",
+   "columns": [
+    "suffix",
+    "section",
+    "kind"
+   ]
+  }
+ ],
+ "proof": {
+  "mode": "byte-identical-regen",
+  "files_checked": 1,
+  "files_identical": 1,
+  "diffs": 0,
+  "ran_at": "2026-12-23T12:30:18Z",
+  "entry_list_exact_vs_upstream": "10636/10636 in upstream order"
+ },
+ "bench": {
+  "snapshot_open_ms": null,
+  "query_p50_us": null,
+  "query_p95_us": null,
+  "_note": "bench not measured yet for the canonical-TSV form; do not quote NHTSA numbers for this pack"
+ }
+}
