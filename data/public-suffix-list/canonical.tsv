@@ -7926,6 +7926,7 @@ fn.amba.host	PRIVATE	plain
 go.amba.host	PRIVATE	plain
 withamp.app	PRIVATE	plain
 onamp.dev	PRIVATE	plain
+amp.pr	PRIVATE	plain
 opentunnel.xyz	PRIVATE	plain
 antagonist.cloud	PRIVATE	plain
 claude.app	PRIVATE	plain
@@ -8158,6 +8159,7 @@ lpg.objectstorage.ch	PRIVATE	plain
 rma.objectstorage.ch	PRIVATE	plain
 cloudzyro.app	PRIVATE	plain
 wnext.app	PRIVATE	plain
+clusterz.app	PRIVATE	plain
 cnpy.gdn	PRIVATE	plain
 *.otap.co	PRIVATE	wildcard
 co.ca	PRIVATE	plain
@@ -8208,11 +8210,14 @@ dynamic-dns.info	PRIVATE	plain
 feste-ip.net	PRIVATE	plain
 knx-server.net	PRIVATE	plain
 static-access.net	PRIVATE	plain
+merka.space	PRIVATE	plain
 craft.me	PRIVATE	plain
 realm.cz	PRIVATE	plain
+hosting.agentlab.page	PRIVATE	plain
 hosting.agentlab.run	PRIVATE	plain
 ctfd.io	PRIVATE	plain
 crbts.app	PRIVATE	plain
+cutveysites.com	PRIVATE	plain
 cfolks.pl	PRIVATE	plain
 cyon.link	PRIVATE	plain
 cyon.site	PRIVATE	plain
@@ -8643,6 +8648,7 @@ v6.navy	PRIVATE	plain
 dynv6.net	PRIVATE	plain
 v6.rocks	PRIVATE	plain
 e4.cz	PRIVATE	plain
+apps.arraylake.app	PRIVATE	plain
 easypanel.app	PRIVATE	plain
 easypanel.host	PRIVATE	plain
 *.ewp.live	PRIVATE	wildcard
@@ -8884,7 +8890,9 @@ freedesktop.org	PRIVATE	plain
 pvf.cc	PRIVATE	plain
 kz.ci	PRIVATE	plain
 xyz.ci	PRIVATE	plain
+nl0.net	PRIVATE	plain
 freemyip.com	PRIVATE	plain
+tz.kg	PRIVATE	plain
 freshasite.com	PRIVATE	plain
 *.frusky.de	PRIVATE	wildcard
 wien.funkfeuer.at	PRIVATE	plain
@@ -8939,6 +8947,7 @@ githubusercontent.com	PRIVATE	plain
 githubpreview.dev	PRIVATE	plain
 github.io	PRIVATE	plain
 gitlab.io	PRIVATE	plain
+gitmoap.page	PRIVATE	plain
 gitpage.si	PRIVATE	plain
 glideos.app	PRIVATE	plain
 nog.community	PRIVATE	plain
@@ -9142,6 +9151,7 @@ gen.ng	PRIVATE	plain
 ltd.ng	PRIVATE	plain
 ngo.ng	PRIVATE	plain
 plc.ng	PRIVATE	plain
+hostilo.page	PRIVATE	plain
 hstgr.cloud	PRIVATE	plain
 hostney.app	PRIVATE	plain
 hostney.cloud	PRIVATE	plain
@@ -9223,6 +9233,12 @@ iopsys.se	PRIVATE	plain
 *.dweb.link	PRIVATE	wildcard
 *.inbrowser.link	PRIVATE	wildcard
 ipifony.net	PRIVATE	plain
+preview.xmit.co	PRIVATE	plain
+xmit.dev	PRIVATE	plain
+madethis.site	PRIVATE	plain
+srv.us	PRIVATE	plain
+gh.srv.us	PRIVATE	plain
+gl.srv.us	PRIVATE	plain
 home64.de	PRIVATE	plain
 ipv64.de	PRIVATE	plain
 ipv64.net	PRIVATE	plain
@@ -9335,12 +9351,14 @@ keenetic.io	PRIVATE	plain
 keenetic.link	PRIVATE	plain
 keenetic.name	PRIVATE	plain
 keenetic.pro	PRIVATE	plain
+runkeg.dev	PRIVATE	plain
 ae.kg	PRIVATE	plain
 keymachine.de	PRIVATE	plain
 kiloapps.ai	PRIVATE	plain
 kiloapps.io	PRIVATE	plain
 kinghost.net	PRIVATE	plain
 uni5.net	PRIVATE	plain
+kleap.io	PRIVATE	plain
 kliv.site	PRIVATE	plain
 koobin.events	PRIVATE	plain
 webthings.io	PRIVATE	plain
@@ -9390,7 +9408,9 @@ ip.linodeusercontent.com	PRIVATE	plain
 we.bs	PRIVATE	plain
 filegear-sg.me	PRIVATE	plain
 ggff.net	PRIVATE	plain
+liveme.page	PRIVATE	plain
 *.user.localcert.dev	PRIVATE	wildcard
+localhost.cc	PRIVATE	plain
 localtonet.com	PRIVATE	plain
 *.localto.net	PRIVATE	wildcard
 lodz.pl	PRIVATE	plain
@@ -9406,6 +9426,8 @@ loginline.services	PRIVATE	plain
 loginline.site	PRIVATE	plain
 lohmus.me	PRIVATE	plain
 *.loop32.app	PRIVATE	wildcard
+louped.dev	PRIVATE	plain
+louped.page	PRIVATE	plain
 lovable.app	PRIVATE	plain
 auth.lovable.app	PRIVATE	plain
 lovableproject.com	PRIVATE	plain
@@ -9461,11 +9483,13 @@ magicpatternsapp.com	PRIVATE	plain
 hb.cldmail.ru	PRIVATE	plain
 mailerpage.io	PRIVATE	plain
 subscribepage.io	PRIVATE	plain
+onmajoriso.com	PRIVATE	plain
 matlab.cloud	PRIVATE	plain
 modelscape.com	PRIVATE	plain
 mwcloudnonprod.com	PRIVATE	plain
 polyspace.com	PRIVATE	plain
 mayfirst.info	PRIVATE	plain
+mazeusercontent.co	PRIVATE	plain
 mcdir.me	PRIVATE	plain
 mcdir.ru	PRIVATE	plain
 vps.mcdir.ru	PRIVATE	plain
@@ -9473,6 +9497,7 @@ mcpre.ru	PRIVATE	plain
 mediatech.by	PRIVATE	plain
 mediatech.dev	PRIVATE	plain
 hra.health	PRIVATE	plain
+appmedo.com	PRIVATE	plain
 medusajs.app	PRIVATE	plain
 medusajs.site	PRIVATE	plain
 meetsurge.page	PRIVATE	plain
@@ -9490,6 +9515,7 @@ atoms.world	PRIVATE	plain
 pub.atoms.world	PRIVATE	plain
 meteorapp.com	PRIVATE	plain
 eu.meteorapp.com	PRIVATE	plain
+meticulous-preview.app	PRIVATE	plain
 co.pl	PRIVATE	plain
 *.azurecontainer.io	PRIVATE	wildcard
 azure-api.net	PRIVATE	plain
@@ -9603,6 +9629,7 @@ routingthecloud.org	PRIVATE	plain
 same-app.com	PRIVATE	plain
 same-preview.com	PRIVATE	plain
 csx.cc	PRIVATE	plain
+miovisionusercontent.com	PRIVATE	plain
 miren.app	PRIVATE	plain
 miren.systems	PRIVATE	plain
 apps.mistral.run	PRIVATE	plain
@@ -9642,6 +9669,7 @@ x.mythic-beasts.com	PRIVATE	plain
 yali.mythic-beasts.com	PRIVATE	plain
 cust.retrosnub.co.uk	PRIVATE	plain
 ui.nabu.casa	PRIVATE	plain
+ndjp.net	PRIVATE	plain
 nanou.page	PRIVATE	plain
 kr.object.fin-ncloudstorage.com	PRIVATE	plain
 s3-website.kr.object.fin-ncloudstorage.com	PRIVATE	plain
@@ -9877,6 +9905,7 @@ website.one	PRIVATE	plain
 simplesite.pl	PRIVATE	plain
 123paginaweb.pt	PRIVATE	plain
 123minsida.se	PRIVATE	plain
+one9x.app	PRIVATE	plain
 onid.ca	PRIVATE	plain
 is-a-fullstack.dev	PRIVATE	plain
 is-cool.dev	PRIVATE	plain
@@ -9887,9 +9916,11 @@ opensocial.site	PRIVATE	plain
 *.oaiusercontent.com	PRIVATE	wildcard
 chatgpt.site	PRIVATE	plain
 opencraft.hosting	PRIVATE	plain
+co.cv	PRIVATE	plain
 16-b.it	PRIVATE	plain
 32-b.it	PRIVATE	plain
 64-b.it	PRIVATE	plain
+pride.moe	PRIVATE	plain
 orsites.com	PRIVATE	plain
 operaunite.com	PRIVATE	plain
 *.customer-oci.com	PRIVATE	wildcard
@@ -9917,16 +9948,12 @@ pagelemon.dev	PRIVATE	plain
 pgfog.com	PRIVATE	plain
 gotpantheon.com	PRIVATE	plain
 pantheonsite.io	PRIVATE	plain
+path.build	PRIVATE	plain
 *.paywhirl.com	PRIVATE	wildcard
-*.xmit.co	PRIVATE	wildcard
-xmit.dev	PRIVATE	plain
-madethis.site	PRIVATE	plain
-srv.us	PRIVATE	plain
-gh.srv.us	PRIVATE	plain
-gl.srv.us	PRIVATE	plain
 pdaspace.cz	PRIVATE	plain
 mypep.link	PRIVATE	plain
 pplx.app	PRIVATE	plain
+phronsandbox.com	PRIVATE	plain
 phronusercontent.com	PRIVATE	plain
 forgeblocks.com	PRIVATE	plain
 id.forgerock.io	PRIVATE	plain
@@ -9941,6 +9968,7 @@ us.platform.sh	PRIVATE	plain
 *.tst.site	PRIVATE	wildcard
 playcode.site	PRIVATE	plain
 pley.games	PRIVATE	plain
+plurabase.app	PRIVATE	plain
 cans.page	PRIVATE	plain
 onporter.run	PRIVATE	plain
 co.bn	PRIVATE	plain
@@ -9950,6 +9978,7 @@ mock.pstmn.io	PRIVATE	plain
 httpbin.org	PRIVATE	plain
 *.prairielearn-user-content.com	PRIVATE	wildcard
 prequalifyme.today	PRIVATE	plain
+previewship.net	PRIVATE	plain
 xen.prgmr.com	PRIVATE	plain
 ec.cc	PRIVATE	plain
 eu.cc	PRIVATE	plain
@@ -10017,6 +10046,7 @@ readthedocs.io	PRIVATE	plain
 rwx.run	PRIVATE	plain
 rhcloud.com	PRIVATE	plain
 instances.spawn.cc	PRIVATE	plain
+apps.redo.cloud	PRIVATE	plain
 *.clusters.rdpa.co	PRIVATE	wildcard
 *.srvrless.rdpa.co	PRIVATE	wildcard
 reliantlabs.dev	PRIVATE	plain
@@ -10037,6 +10067,7 @@ repl.run	PRIVATE	plain
 resindevice.io	PRIVATE	plain
 devices.resinstaging.io	PRIVATE	plain
 retool.app	PRIVATE	plain
+rigaway.app	PRIVATE	plain
 itcouldbewor.se	PRIVATE	plain
 aus.basketball	PRIVATE	plain
 nz.basketball	PRIVATE	plain
@@ -10199,7 +10230,6 @@ schokokeks.net	PRIVATE	plain
 gov.scot	PRIVATE	plain
 service.gov.scot	PRIVATE	plain
 mygov.scot	PRIVATE	plain
-scrysec.com	PRIVATE	plain
 client.scrypted.io	PRIVATE	plain
 firewall-gateway.com	PRIVATE	plain
 firewall-gateway.de	PRIVATE	plain
@@ -10236,6 +10266,7 @@ com.fo	PRIVATE	plain
 wz.io	PRIVATE	plain
 wz.org	PRIVATE	plain
 mo-siemens.io	PRIVATE	plain
+simularbox.app	PRIVATE	plain
 siteleaf.net	PRIVATE	plain
 skyscribe.site	PRIVATE	plain
 sliplane.app	PRIVATE	plain
@@ -10309,6 +10340,7 @@ stackit.run	PRIVATE	plain
 stackit.zone	PRIVATE	plain
 sryze.cc	PRIVATE	plain
 indevs.in	PRIVATE	plain
+onstacks.site	PRIVATE	plain
 musician.io	PRIVATE	plain
 novecore.site	PRIVATE	plain
 staticrun.app	PRIVATE	plain
@@ -10432,6 +10464,7 @@ clan.rip	PRIVATE	plain
 lima-city.rocks	PRIVATE	plain
 webspace.rocks	PRIVATE	plain
 lima.zone	PRIVATE	plain
+furry.biz	PRIVATE	plain
 xwx.me	PRIVATE	plain
 *.transurl.be	PRIVATE	wildcard
 *.transurl.eu	PRIVATE	wildcard
@@ -10449,6 +10482,7 @@ inc.hk	PRIVATE	plain
 ltd.hk	PRIVATE	plain
 hk.org	PRIVATE	plain
 it.com	PRIVATE	plain
+uk.app	PRIVATE	plain
 umso.co	PRIVATE	plain
 lifedb.host	PRIVATE	plain
 uncld.dev	PRIVATE	plain
