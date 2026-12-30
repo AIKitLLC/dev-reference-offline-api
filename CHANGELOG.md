@@ -2,6 +2,13 @@
 
 <!-- Auto-generated per update by the reusable workflow (plan §4): never silent updates. -->
 
+## public-suffix-list@2026-12-23_14-22-00_UTC — 2026-12-30 (auto-update)
+- Upstream: 2026-12-23_14-22-00_UTC, COMMIT fb7b2f6c14cfb03225337305b59adbc9a0fadc1e (fetched 2026-12-30T12:58:56Z)
+- Rows: 10,637 (+1 vs 2026-12-23_07-08-24_UTC)
+- Canonical TSV: 287,198 B (gzip-9 48,968 B; brotli-11 39,390 B) vs upstream 355,944 B
+- Proof: canonical regen byte-identical, 0 diff · entry list exact vs upstream 10,637/10,637
+- sha256 (canonical TSV): ce7c7f0c80155b6a0c31961bbceebb15df34302960eb6ab34b6a1e1b02a6d1aa
+
 ## public-suffix-list@2026-12-23_07-08-24_UTC — 2026-12-23 (auto-update)
 - Upstream: 2026-12-23_07-08-24_UTC, COMMIT 05b6f1614e187f8a54ad40181c790a28bcad0b71 (fetched 2026-12-23T12:30:18Z)
 - Rows: 10,636 (+34 vs 2026-12-17_07-21-38_UTC)
